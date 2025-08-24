@@ -1,5 +1,3 @@
-# anomaly_detector.py
-
 import argparse
 import sys
 import warnings
@@ -10,7 +8,6 @@ from scipy.stats import percentileofscore
 from sklearn.ensemble import IsolationForest
 from sklearn.preprocessing import StandardScaler
 
-# --- We will build this class to handle all data loading and splitting ---
 class DataManager:
     """Handles data loading, validation, and splitting."""
 
@@ -61,8 +58,7 @@ class DataManager:
         print("Splitting data into training and analysis periods...")
         train_df = df[:train_end]
         return train_df, df
-
-# --- We will build this class to handle all model training and prediction ---
+        
 class AnomalyDetector:
     """Wraps the anomaly detection model and feature attribution logic."""
 
@@ -91,7 +87,7 @@ class AnomalyDetector:
         self.feature_stats['scale'] = self.scaler.scale_ # This is the standard deviation
         self.feature_stats['features'] = X_train.columns.tolist()
 
-        # Train model
+        # Training model
         self.model.fit(X_train_scaled)
         print("Model training complete.")
 
@@ -101,7 +97,7 @@ class AnomalyDetector:
         """
         print("Calculating anomaly scores...")
         X_scaled = self.scaler.transform(X)
-        # decision_function: lower scores are more anomalous. We invert it.
+        # decision_function: lower scores are more anomalous.invert it.
         scores = -self.model.decision_function(X_scaled)
         return scores
 
@@ -130,7 +126,6 @@ class AnomalyDetector:
 
         return top_features_list
 
-# --- We will build this class to run the whole process from start to finish ---
 class AnomalyPipeline:
     """Orchestrates the entire anomaly detection process."""
 
@@ -139,7 +134,6 @@ class AnomalyPipeline:
         self.output_path = output_path
         self.data_manager = DataManager(input_path)
         self.model = AnomalyDetector()
-        # This is the end date for the "normal" training data as per the problem.
         self.NORMAL_PERIOD_END = '2004-01-05 23:59:59'
 
     def run(self):
@@ -178,9 +172,6 @@ class AnomalyPipeline:
         except Exception as e:
             print(f"Error saving output file: {e}")
             sys.exit(1)
-
-
-# --- This is the main entry point that makes our script run from the command line ---
 def main():
     """Main function to parse arguments and run the pipeline."""
     parser = argparse.ArgumentParser(
@@ -191,8 +182,6 @@ def main():
     parser.add_argument("output_csv", help="Path to save the output CSV file.")
 
     args = parser.parse_args()
-
-    # We will uncomment and run the pipeline from here later
     pipeline = AnomalyPipeline(input_path=args.input_csv, output_path=args.output_csv)
     pipeline.run()
     print("Script skeleton is ready. We will build the pipeline logic next.")
