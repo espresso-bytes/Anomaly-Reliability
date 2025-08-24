@@ -1,0 +1,15 @@
+# Virtual Environment
+venv/
+.venv/
+
+# Python cache files
+__pycache__/
+*.pyc
+
+# Data and output files (not part of the app's code)
+*.csv
+*.xlsx
+
+# IDE/Editor specific files
+.idea/
+.vscode/

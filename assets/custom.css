@@ -1,0 +1,109 @@
+/* ===============================
+    GLOBAL STYLING
+    =============================== */
+
+body {
+    background: linear-gradient(-45deg, #04183c, #001845, #003366, #000022);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #ffffff;
+    margin: 0;
+    padding: 0;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Remove scroll glow in dark mode */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-thumb {
+    background: #444;
+    border-radius: 10px;
+}
+::-webkit-scrollbar-track {
+    background: #111;
+}
+
+/* ===============================
+    UPLOAD PAGE (WELCOME BOX)
+    =============================== */
+.welcome-box {
+    background: #0d1b2a;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+    color: white;
+}
+
+.welcome-box h2 {
+    font-size: 2rem;
+    font-weight: 600;
+}
+
+.welcome-box p {
+    font-size: 1.1rem;
+    color: #bbb;
+}
+
+.welcome-box button {
+    border-radius: 12px;
+    font-size: 1.1rem;
+    padding: 12px 28px;
+    background: linear-gradient(135deg, #007BFF, #0056b3);
+    border: none;
+    color: white;
+    font-weight: 500;
+    transition: transform 0.2s ease, background 0.3s ease;
+}
+
+.welcome-box button:hover {
+    transform: scale(1.05);
+    background: linear-gradient(135deg, #339CFF, #0066cc);
+}
+
+/* ===============================
+    KPI CARDS
+    =============================== */
+.kpi-title {
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: #ddd;
+    margin-bottom: 8px;
+    text-align: center;
+}
+
+.kpi-value {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #ffffff;
+    text-align: center;
+}
+
+/* CORRECTED: Removed conflicting word-wrap property */
+.kpi-value-truncate {
+    width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #ffffff;
+    text-align: center;
+}
+
+/* Force KPI cards to have same height and style */
+.card {
+    border-radius: 16px !important;
+    background-color: #112 !important;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+    text-align: center;
+}
+
+.card-body {
+    display: flex;
